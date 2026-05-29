@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rovenna Chu | AI Builder & Digital Transformation Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #00338D; /* Classic Navy */
+            --secondary-color: #00A3A6; /* Vibrant Teal */
+            --dark-neutral: #1A202C; /* Charcoal */
+            --light-neutral: #F7FAFC; /* Off-white */
+            --border-color: #E2E8F0;
+            --text-muted: #4A5568;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-neutral);
+            background-color: var(--light-neutral);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 40px 0;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .header-grid {
+            display: table;
+            width: 100%;
+        }
+
+        .header-cell {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .header-main {
+            width: 70%;
+        }
+
+        .header-contact {
+            width: 30%;
+            text-align: right;
+            font-size: 0.95rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .hero-tagline {
+            font-size: 1.05rem;
+            max-width: 760px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+            color: var(--secondary-color);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            display: inline-block;
+            margin-right: 25px;
+        }
+
+        .nav-links a {
+            color: var(--dark-neutral);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Layout Sections */
+        section {
+            padding: 60px 0;
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section.alt-bg {
+            background-color: var(--light-neutral);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 35px;
+            position: relative;
+            padding-left: 15px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .header-cell {
+                display: block;
+                width: 100%;
+                text-align: left;
+                margin-bottom: 20px;
+            }
+            .header-contact {
+                text-align: left;
+            }
+        }
+
+        /* Featured Build Callout */
+        .featured-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 6px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .featured-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Case Studies - Unified Layout */
+        .case-card {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .case-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .case-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .case-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .case-section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .case-section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .case-block {
+            margin-bottom: 15px;
+        }
+
+        .case-block-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .case-tag {
+            background-color: #EDF2F7;
+            color: var(--dark-neutral);
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 8px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Experience Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--border-color);
+            padding-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            border: 2px solid white;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+            border-left: none;
+        }
+
+        .timeline-header {
+            margin-bottom: 10px;
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-neutral);
+        }
+
+        .timeline-company {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Lists */
+        ul.styled-list {
+            list-style-type: none;
+        }
+
+        ul.styled-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        ul.styled-list li::before {
+            content: "▪";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Competencies Grid */
+        .competency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .competency-card {
+            background-color: var(--light-neutral);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .competency-card h3 {
+            font-size: 1.05rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-neutral);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.85rem;
+        }
+        
+        .repo-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .repo-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Hero Section -->
+    <header id="about">
+        <div class="container">
+            <div class="header-grid">
+                <div class="header-cell header-main">
+                    <h1>Rovenna Chu</h1>
+                    <h2>AI Builder & Digital Transformation Leader</h2>
+                    <div class="hero-tagline">
+						Senior AI and Digital Transformation Leader with 14+ years of experience delivering enterprise transformation across regulated financial and insurance sectors. Specialized in identifying and scaling agentic AI and workflow automation opportunities, translating complex business needs into production-ready solutions with strong governance and measurable outcomes. Proven success leading cross-functional collaboration across operations, engineering, and business teams to build scalable human-AI workflows that improve efficiency by up to 60%. Certified SAFe® 6 Agilist, TOGAF 9 Architect, with an MSc in Data Science & Engineering.                    </div>
+                </div>
+                <div class="header-cell header-contact">
+                    <a href="mailto:rovenna.chu@gmail.com" class="contact-link">rovenna.chu@gmail.com</a>
+                    <p>Vancouver, BC (Hybrid / Remote)</p>
+                    <p style="margin-top: 15px; font-size: 0.85rem; color: var(--secondary-color); font-weight: bold;">
+                        Targeting: AI Builder - Manager
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#featured-build">Featured Build</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#competencies">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Featured Live Build Section -->
+    <section id="featured-build">
+        <div class="container">
+            <h2 class="section-title">Featured Build</h2>
+            <div class="featured-box">
+                <div class="featured-badge">GitHub Project Build</div>
+                <h3 style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 5px;">Featured Build — Digital Claims Management Prototype with AI</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 20px; color: var(--text-muted); font-weight: 500;">
+                    Repository: <a href="https://github.com/rovennachu/claims-ai-app-prototype" class="repo-link" target="_blank">github.com/rovennachu/claims-ai-app-prototype</a>
+                </p>
+                
+                <p style="font-size: 1.05rem; margin-bottom: 25px; color: var(--dark-neutral); font-weight: 500; line-height: 1.6;">
+                    Designed a digital-first claims management prototype for group insurance and health benefits by combining product management, business architecture, enterprise capability mapping, and AI-assisted workflows.
+                </p>
+                
+                <div class="grid-2">
+                    <div>
+                        <p style="font-size: 0.95rem; margin-bottom: 10px; color: var(--dark-neutral); font-weight: 600;">
+                            Rather than approaching claims as a UI problem, the project focused on decomposing a complex enterprise domain involving:
+                        </p>
+                        <ul class="styled-list" style="margin-bottom: 20px;">
+                            <li>workflow orchestration,</li>
+                            <li>adjudication and payment processes,</li>
+                            <li>compliance,</li>
+                            <li>provider ecosystems,</li>
+                            <li>and customer servicing.</li>
+                        </ul>
+                        
+                        <p style="font-size: 0.95rem; margin-bottom: 10px; color: var(--dark-neutral); font-weight: 600;">
+                            The solution was structured using:
+                        </p>
+                        <ul class="styled-list" style="margin-bottom: 12px;">
+                            <li>end-to-end value streams,</li>
+                            <li>business and platform capabilities,</li>
+                            <li>personas,</li>
+                            <li>use cases,</li>
+                            <li>user stories,</li>
+                            <li>and customer journeys</li>
+                        </ul>
+                        
+                        <p style="font-size: 0.95rem; margin-bottom: 10px; color: var(--dark-neutral); font-weight: 600;">
+                            to maintain traceability from:
+                        </p>
+                        <ul class="styled-list" style="margin-bottom: 20px;">
+                            <li>business outcomes,</li>
+                            <li>to operational workflows,</li>
+                            <li>to user experiences.</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <p style="font-size: 0.95rem; margin-bottom: 10px; color: var(--dark-neutral); font-weight: 600;">
+                            Key areas explored included:
+                        </p>
+                        <ul class="styled-list" style="margin-bottom: 20px;">
+                            <li>claims transparency and tracking,</li>
+                            <li>digital claim intake,</li>
+                            <li>reimbursement visibility,</li>
+                            <li>omnichannel self-service,</li>
+                            <li>AI-assisted workflow refinement,</li>
+                            <li>and scalable platform capability design.</li>
+                        </ul>
+                        
+                        <p style="font-size: 0.95rem; margin-bottom: 10px; color: var(--dark-neutral); font-weight: 600;">
+                            The project reinforced the importance of:
+                        </p>
+                        <ul class="styled-list" style="margin-bottom: 20px;">
+                            <li>structured decomposition,</li>
+                            <li>systems thinking,</li>
+                            <li>operational alignment,</li>
+                            <li>and balancing automation with enterprise scalability and explainability.</li>
+                        </ul>
+                        
+                        <!-- Embedded Code Box for Interactive Theme Accent -->
+                        <div style="background-color: #1A202C; color: #A0AEC0; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; border-left: 4px solid var(--secondary-color); box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); margin-top: 10px;">
+                            <span style="color: #F6E05E;">// Schema-Structured Architecture Payload Preview</span><br>
+                            {<br>
+                            &nbsp;&nbsp;<span style="color: #9F7AEA;">"routing_agent"</span>: <span style="color: #48BB78;">"auto_triage_tier_1"</span>,<br>
+                            &nbsp;&nbsp;<span style="color: #9F7AEA;">"traceable_capabilities"</span>: [<span style="color: #48BB78;">"adjudication"</span>, <span style="color: #48BB78;">"compliance"</span>],<br>
+                            &nbsp;&nbsp;<span style="color: #9F7AEA;">"human_in_the_loop_fallback"</span>: <span style="color: #38B2AC;">true</span><br>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 1rem; margin-top: 20px; margin-bottom: 20px; color: var(--dark-neutral); line-height: 1.6;">
+                    AI was used as a structured thinking and rapid iteration accelerator, while business architecture, workflow modeling, prioritization, and product reasoning remained human-led.
+                </p>
+                
+                <div style="background-color: var(--light-neutral); padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); font-size: 0.9rem; color: var(--dark-neutral);">
+                    <strong>Tools & Methods:</strong> Figma, Canva, AI-assisted prototyping, value stream mapping, capability modeling, user journey mapping, enterprise workflow decomposition
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section - Unified 4-part layout -->
+    <section id="case-studies" class="alt-bg">
+        <div class="container">
+            <h2 class="section-title">Enterprise Case Studies</h2>
+
+            <!-- Case Study 1 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Microsoft 365 Copilot & GenAI Enterprise Rollout</div>
+                    <div class="case-meta">Pacific Blue Cross | Role: Project Manager & Governance Architect</div>
+                </div>
+                
+                <div class="case-section-grid">
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Background</div>
+                            <p style="font-size: 0.95rem; color: var(--dark-neutral);">The organization sought to shift from unstructured, experimental AI utilization toward a fully institutionalized, business-led enterprise deployment plan across all operational departments to unlock sustainable productivity gains.</p>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Challenges</div>
+                            <ul class="styled-list">
+                                <li><strong>Adoption Barriers:</strong> Overcoming user skepticism and the steep operational learning curve associated with embedding Generative AI solutions into day-to-day business processes.</li>
+                                <li><strong>Security Alignment:</strong> Ensuring all deployed models strictly complied with rigid financial and insurance privacy regulations without crippling tool performance or user experience.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Key Achievements</div>
+                            <ul class="styled-list">
+                                <li>Successfully transitioned the entire enterprise ecosystem into a safe, governance-backed, and highly productive AI environment.</li>
+                                <li>Identified, prioritized, and validated high-value internal use cases that effectively eliminated manual operational toil across diverse business units.</li>
+                            </ul>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Outcomes / Deliverables</div>
+                            <ul class="styled-list">
+                                <li>Comprehensive Microsoft 365 Copilot Proof of Value (PoV) Framework and Rollout Plan.</li>
+                                <li>Robust AI Governance Security Guardrails and Data Privacy Framework matrices.</li>
+                                <li>Scale enterprise-wide literacy artifacts and internal expert champion programs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="case-tag">GenAI Strategy</span>
+                    <span class="case-tag">Proof of Value (PoV)</span>
+                    <span class="case-tag">Risk & Security Governance</span>
+                </div>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Multi-Year Enterprise Data Retention Transformation ($6M+)</div>
+                    <div class="case-meta">Pacific Blue Cross | Role: Strategic Lead & Business Architect</div>
+                </div>
+                
+                <div class="case-section-grid">
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Background</div>
+                            <p style="font-size: 0.95rem; color: var(--dark-neutral);">Faced with tightening regulatory compliance mandates and a rapidly expanding digital footprint, the enterprise launched a $6M+ foundational program to manage complex long-term data retention and preserve client trust.</p>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Challenges</div>
+                            <ul class="styled-list">
+                                <li><strong>System Complexity:</strong> Auditing and governing high volumes of legacy data archived across highly fragmented, disconnected source infrastructures while tracking strict privacy rules.</li>
+                                <li><strong>Stakeholder Alignment:</strong> Balancing massive platform technical costs with corporate legal retention boundaries and front-line data-utilization requirements.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Key Achievements</div>
+                            <ul class="styled-list">
+                                <li>Secured 100% executive board approval for the multi-year transformation roadmap.</li>
+                                <li>Identified and remediated critical underlying data lineage and data governance gaps during the initial discovery workshop phases.</li>
+                            </ul>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Outcomes / Deliverables</div>
+                            <ul class="styled-list">
+                                <li>Multi-Year Enterprise Data Retention Strategic Roadmap and Execution Blueprint.</li>
+                                <li>Comprehensive Current State Assessment mapping Personal & Confidential Information and lineage pathways.</li>
+                                <li>Executive Briefings detailing explicit risk management parameters and long-term platform scale.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="case-tag">Data Architecture</span>
+                    <span class="case-tag">Compliance Infrastructure</span>
+                    <span class="case-tag">Executive Board Alignment</span>
+                </div>
+            </div>
+
+            <!-- Case Study 3 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Vehicle Data Transformation Strategic Roadmap</div>
+                    <div class="case-meta">Deloitte Digital | Client: Global Automotive Leader | Role: Functional Lead & Project Manager</div>
+                </div>
+                
+                <div class="case-section-grid">
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Background</div>
+                            <p style="font-size: 0.95rem; color: var(--dark-neutral);">The client required a unified data strategy to streamline vehicle telemetry flows and automate ingestion processing to drastically improve defect detection models, reduce recall exposure, and optimize dealer audit loops.</p>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Challenges</div>
+                            <ul class="styled-list">
+                                <li><strong>Strategic Translation:</strong> Evaluating a web of highly isolated technical projects purely from a strict commercial, value-driven business perspective rather than a siloed IT viewpoint.</li>
+                                <li><strong>Data Scale:</strong> Navigating a massive scope of streaming inputs within an aggressive timeline, including Salesforce Service Cloud, dealer management systems, and real-time vehicle telematics.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="case-block">
+                            <div class="case-block-title">Key Achievements</div>
+                            <ul class="styled-list">
+                                <li>Crafted high-impact future digital roadmaps that directly drove technical integration sprint cycles.</li>
+                                <li>Successfully accelerated defect investigation times by 30% while netting a 15% improvement in reinforcing critical vehicle recalls.</li>
+                            </ul>
+                        </div>
+                        <div class="case-block">
+                            <div class="case-block-title">Outcomes / Deliverables</div>
+                            <ul class="styled-list">
+                                <li>Current State Customer Journey Maps integrated with unified persona and touchpoint data vectors.</li>
+                                <li>Future State Data Architecture Blueprints and complete technical gap analysis.</li>
+                                <li>3-Year Scalable Digital Ingestion Roadmap laying foundations for advanced predictive ML pipelines.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="case-tag">Systems Telemetry</span>
+                    <span class="case-tag">Data Architecture Foundation</span>
+                    <span class="case-tag">Process Optimization</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies Grid -->
+    <section id="competencies">
+        <div class="container">
+            <h2 class="section-title">Core Competencies & AI Fluency</h2>
+            <div class="competency-grid">
+                <div class="competency-card">
+                    <h3>AI Leadership & Lab Prototyping</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Discovery frameworks, rapid prototype code evaluations, narrative demo readiness, and mapping operational pain points directly to agent capabilities.</p>
+                </div>
+                <div class="competency-card">
+                    <h3>Systems & Workflow Engineering</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Redesigning multi-step systems with human-in-the-loop logic, data lineage pipelines, and structural automation blueprints.</p>
+                </div>
+                <div class="competency-card">
+                    <h3>Responsible AI & Trust Guardrails</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Data security, risk mitigation criteria for emerging technology, and financial/insurance sector regulatory compliance mapping.</p>
+                </div>
+                <div class="competency-card">
+                    <h3>Change Management & Adoption Metrics</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Fostering organizational literacy, technical team upskilling, tracking active KPI dashboards, and maximizing user sustainment rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Experience Section -->
+    <section id="experience" class="alt-bg">
+        <div class="container">
+            <h2 class="section-title">Professional Journey</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-role">Project Manager, Delivery Services (Transformation)</span> | 
+                    <span class="timeline-company">Pacific Blue Cross</span>
+                    <div class="timeline-date">2025 Jun – Present</div>
+                </div>
+                <p style="font-size: 0.95rem;">Orchestrate multi-increment, regulatory-compliant technical transformation roadmaps, acting as the mission-critical link across business operations, engineering, and data platforms.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-role">Product Manager – AI & Low-Code Platform</span> | 
+                    <span class="timeline-company">Code Free Soft Limited</span>
+                    <div class="timeline-date">2024 Jan – 2025 Jun</div>
+                </div>
+                <p style="font-size: 0.95rem;">Owned the complete lifecycle from ideation to production rollout for core low-code automation blocks; reduced manual data entry steps by 85% and increased onboarding speed by 70%.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-role">Manager, Sales & Service Excellence</span> | 
+                    <span class="timeline-company">Deloitte Digital Canada</span>
+                    <div class="timeline-date">2023</div>
+                </div>
+                <p style="font-size: 0.95rem;">Led cross-functional SAFe Agile developer squads through deep-tier platform implementations, including a $1.5M vehicle telematics pipeline cutting defect processing loops by 30%.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-role">Manager, Distribution Solution & Transformation</span> | 
+                    <span class="timeline-company">FWD Insurance Company</span>
+                    <div class="timeline-date">2018 – 2021</div>
+                </div>
+                <p style="font-size: 0.95rem;">Directed an expansive digital capability roadmap, integrating custom voice-assist interfaces and driving sales-to-submission modernization down to 85% paperless execution.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualifications / Credentials Section -->
+    <section id="credentials">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="case-block-title" style="margin-top:0;">Academic Foundation</div>
+                    <p><strong>MSc in Professional Computer Science (Data Science & Engineering Track)</strong><br>
+                    Simon Fraser University | 2021 – 2022</p>
+                </div>
+                <div>
+                    <div class="case-block-title" style="margin-top:0;">Professional Credentials</div>
+                    <ul class="styled-list" style="font-size: 0.95rem; columns: 2; -webkit-columns: 2; -moz-columns: 2;">
+                        <li>Certified SAFe® 6 Agilist</li>
+                        <li>TOGAF 9 Certified Architect</li>
+                        <li>Project Management Professional (PMP)</li>
+                        <li>Microsoft Certified: Fabric Analytics Engineer</li>
+                        <li>Salesforce Accredited Professional</li>
+                        <li>Professional Scrum Master (PSM I)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <footer>
+        <p>&copy; 2026 Rovenna Chu. Senior AI & Digital Transformation Leadership Portfolio.</p>
+    </footer>
+
+</body>
+</html>
